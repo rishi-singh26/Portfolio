@@ -2,13 +2,9 @@
     // Feature flag: set to true to make the Experience roles clickable cards
     var EXPERIENCE_CARDS_ENABLED = false;
 
-    // Remove the no-js fallback as soon as scripting is available
-    document.documentElement.classList.remove('no-js');
-
-    // Without the cards, Experience renders as a plain list (styled via .exp-static)
-    if (!EXPERIENCE_CARDS_ENABLED) {
-        document.documentElement.classList.add('exp-static');
-    }
+    // Without the cards, Experience renders as a plain list (styled via .exp-static,
+    // which is preset on <html> in index.html)
+    document.documentElement.classList.toggle('exp-static', !EXPERIENCE_CARDS_ENABLED);
 
     document.addEventListener('DOMContentLoaded', function () {
         // Expandable cards: click to open; click again, click outside or press Esc to close
