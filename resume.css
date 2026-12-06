@@ -1,0 +1,672 @@
+/* ---------- Fonts (self-hosted, Latin subset) ---------- */
+/* Static Inter weights instead of the variable font: Chrome embeds variable
+   fonts in PDFs as Type 3 glyphs, which splits words when the text is copied
+   or searched. Static fonts embed as normal text. */
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('./assets/fonts/inter-latin-400.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('./assets/fonts/inter-latin-500.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('./assets/fonts/inter-latin-600.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'Instrument Serif';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('./assets/fonts/instrument-serif-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'Instrument Serif';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url('./assets/fonts/instrument-serif-italic-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- Theme tokens ---------- */
+:root {
+    --btn-radius: 10px;
+    --bg: #fbfaf6;
+    --ink: #16150f;
+    --muted: #55544d;
+    --faint: #77766c;
+    --line: #e7e5da;
+    --line-strong: #d9d7cc;
+    --line-soft: #ece9df;
+    --card: #ffffff;
+    --header-bg: rgba(251, 250, 246, 0.88);
+    --btn-hover: #2b2a22;
+    --accent: #2a43c4;
+    --paper-shadow: 0 28px 64px -40px rgba(22, 21, 15, 0.25);
+    --paper-radius: 10px;
+    color-scheme: light;
+}
+
+/* Dark theme follows the system setting. Limited to screens, so printing
+   always uses the light tokens. */
+@media screen and (prefers-color-scheme: dark) {
+    :root {
+        --bg: #171717;
+        --ink: #f2f0e8;
+        --muted: #bdbbb1;
+        --faint: #9a988e;
+        --line: #2c2b25;
+        --line-strong: #3d3c34;
+        --line-soft: #24231e;
+        --card: #1c1c1a;
+        --header-bg: rgba(23, 23, 23, 0.85);
+        --btn-hover: #ffffff;
+        --accent: #a0b0ff;
+        --paper-shadow: none;
+        --paper-radius: 10px;
+        color-scheme: dark;
+    }
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+    margin: 0;
+}
+
+ul,
+ol {
+    padding: 0;
+    list-style: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+.skip-link {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    z-index: 100;
+    padding: 10px 16px;
+    border-radius: var(--btn-radius);
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.skip-link:focus {
+    top: 16px;
+}
+
+.canvas,
+.sheet {
+    width: 100%;
+    margin: 0 auto;
+}
+
+.canvas {
+    max-width: 1120px;
+    padding-left: 32px;
+    padding-right: 32px;
+}
+
+.sheet {
+    max-width: 880px;
+}
+
+.serif {
+    font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+}
+
+.eyebrow {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.link {
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.text-link:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-block;
+    padding: 11px 20px;
+    border: 0;
+    border-radius: var(--btn-radius);
+    background: var(--ink);
+    color: var(--bg);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.6;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: var(--btn-hover);
+}
+
+.btn:focus-visible,
+.skip-link:focus-visible {
+    border-radius: var(--btn-radius);
+}
+
+/* ---------- Header ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--header-bg);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid var(--line-soft);
+}
+
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    padding-top: 28px;
+    padding-bottom: 28px;
+}
+
+.logo {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+}
+
+.logo-mark {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.header-nav {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px 28px;
+    margin-right: 12px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.nav-link {
+    padding: 10px 0;
+}
+
+.nav-link:hover,
+.nav-link[aria-current="page"] {
+    color: var(--ink);
+}
+
+.nav-link[aria-current="page"] {
+    box-shadow: inset 0 -1px 0 var(--ink);
+}
+
+/* ---------- Toolbar ---------- */
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 56px 0 20px;
+}
+
+.toolbar-hint {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ---------- Resume sheet ---------- */
+.paper {
+    padding: 72px 72px 80px;
+    border: 1px solid var(--line);
+    border-radius: var(--paper-radius);
+    background: var(--card);
+    box-shadow: var(--paper-shadow);
+}
+
+.resume-head {
+    margin-bottom: 40px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--line);
+}
+
+.resume-name {
+    font-size: 64px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+
+.resume-role {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.resume-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.block + .block {
+    margin-top: 40px;
+}
+
+.page + .page {
+    margin-top: 40px;
+}
+
+.block-title {
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--ink);
+}
+
+.entries {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.entries.compact {
+    gap: 16px;
+}
+
+.entry-head,
+.project {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 24px;
+}
+
+.entry-title {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.entry-title span,
+.entry-date,
+.entry-meta,
+.project span {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.entry-date {
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.entry-meta {
+    font-size: 14px;
+}
+
+.bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+    padding-left: 18px;
+    list-style: disc;
+    font-size: 15px;
+}
+
+.bullets li::marker {
+    color: var(--faint);
+}
+
+.skills {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.skill {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 24px;
+}
+
+.skill dt {
+    flex: 0 0 140px;
+    font-weight: 600;
+}
+
+.skill dd {
+    flex: 1 1 320px;
+    min-width: 0;
+}
+
+.project p {
+    flex: 1 1 360px;
+    min-width: 0;
+}
+
+.project strong {
+    font-weight: 600;
+}
+
+.project-host {
+    color: var(--muted);
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Footer ---------- */
+.footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 40px 0 48px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ---------- Narrower than the sheet ---------- */
+@media screen and (max-width: 944px) {
+    .sheet {
+        max-width: calc(100% - 64px);
+    }
+}
+
+/* ---------- Mobile ---------- */
+@media screen and (max-width: 720px) {
+    .canvas {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .sheet {
+        max-width: calc(100% - 40px);
+    }
+
+    .header {
+        gap: 8px 12px;
+        padding-top: 12px;
+        padding-bottom: 0;
+    }
+
+    .logo {
+        flex: 1 1 auto;
+    }
+
+    .header-nav {
+        order: 3;
+        flex: 0 0 calc(100% + 40px);
+        justify-content: flex-start;
+        gap: 0 24px;
+        margin: 0 -20px;
+        padding: 0 20px;
+        overflow-x: auto;
+        white-space: nowrap;
+        border-top: 1px solid var(--line-soft);
+        scrollbar-width: none;
+    }
+
+    .header-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .btn {
+        padding: 10px 16px;
+    }
+
+    .toolbar {
+        padding: 32px 0 16px;
+    }
+
+    .paper {
+        max-width: 100%;
+        padding: 36px 20px;
+        border-width: 1px 0;
+        border-radius: 0;
+    }
+
+    .resume-name {
+        font-size: 52px;
+    }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    body,
+    .link {
+        transition: none;
+    }
+}
+
+/* ---------- Print ---------- */
+/* A4 so the pages break the same way in every browser and locale.
+   The page margin is 0 so browsers have no margin area to print their own
+   header and footer (date, title, file path) into; the real margins are the
+   padding on .page below. */
+@page {
+    size: A4;
+    margin: 0;
+}
+
+@media print {
+    :root {
+        --bg: #ffffff;
+        --ink: #000000;
+        --muted: #444444;
+        --faint: #666666;
+        --line: #cccccc;
+        --accent: #000000;
+
+        /* Print type scale. Safari lays this page out noticeably taller than
+           other browsers and its pages were already nearly full at 1, so it
+           keeps 1; the rest get a larger, easier to read size. */
+        --print-scale: 1.075;
+    }
+
+    @supports (font: -apple-system-body) {
+        :root {
+            --print-scale: 1;
+        }
+    }
+
+    body {
+        font-size: calc(9.3pt * var(--print-scale));
+        line-height: 1.38;
+        transition: none;
+    }
+
+    .skip-link,
+    .site-header,
+    .toolbar,
+    .footer-bottom {
+        display: none;
+    }
+
+    .sheet {
+        max-width: none;
+    }
+
+    /* The resume is split into explicit pages in the HTML, so the browser never
+       has to choose where to break (and cannot strand a heading at a page end) */
+    .page {
+        padding: 12mm 16mm;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .page:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    .page + .page {
+        margin-top: 0;
+    }
+
+    .paper {
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+    }
+
+    .resume-head {
+        margin-bottom: 18px;
+        padding-bottom: 14px;
+    }
+
+    .resume-name {
+        font-size: calc(32pt * var(--print-scale));
+    }
+
+    .resume-role {
+        margin-top: 4px;
+        font-size: calc(11pt * var(--print-scale));
+    }
+
+    .resume-contact {
+        gap: 2px 16px;
+        margin-top: 8px;
+        font-size: calc(9pt * var(--print-scale));
+    }
+
+    .block + .block {
+        margin-top: 12px;
+    }
+
+    .block-title {
+        margin-bottom: 10px;
+        padding-bottom: 4px;
+        font-size: calc(8.5pt * var(--print-scale));
+        break-after: avoid;
+    }
+
+    .entries {
+        gap: 8px;
+    }
+
+    .entries.compact {
+        gap: 5px;
+    }
+
+    .entry-title {
+        font-size: calc(11pt * var(--print-scale));
+    }
+
+    .entry-date,
+    .entry-meta {
+        font-size: calc(9pt * var(--print-scale));
+    }
+
+    .bullets {
+        gap: 2px;
+        margin-top: 4px;
+        font-size: calc(9.3pt * var(--print-scale));
+    }
+
+    .skills {
+        gap: 5px;
+        break-inside: avoid;
+    }
+
+    .project-host {
+        font-size: calc(8pt * var(--print-scale));
+    }
+
+    .entry,
+    .skill {
+        break-inside: avoid;
+    }
+}

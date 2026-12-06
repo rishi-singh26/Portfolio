@@ -1,6 +1,6 @@
 (function () {
     // Feature flag: set to true to make the Experience roles clickable cards
-    var EXPERIENCE_CARDS_ENABLED = false;
+    var EXPERIENCE_CARDS_ENABLED = true;
 
     // Without the cards, Experience renders as a plain list (styled via .exp-static,
     // which is preset on <html> in index.html)
