@@ -4,7 +4,7 @@
     font-style: normal;
     font-weight: 400 600;
     font-display: swap;
-    src: url('./assets/fonts/inter-latin.woff2') format('woff2');
+    src: url('../assets/fonts/inter-latin.woff2') format('woff2');
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -13,7 +13,7 @@
     font-style: normal;
     font-weight: 400;
     font-display: swap;
-    src: url('./assets/fonts/instrument-serif-latin.woff2') format('woff2');
+    src: url('../assets/fonts/instrument-serif-latin.woff2') format('woff2');
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -22,7 +22,7 @@
     font-style: italic;
     font-weight: 400;
     font-display: swap;
-    src: url('./assets/fonts/instrument-serif-italic-latin.woff2') format('woff2');
+    src: url('../assets/fonts/instrument-serif-italic-latin.woff2') format('woff2');
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -651,7 +651,7 @@ main section[id] {
     transform: translateY(-3px);
 }
 
-/* Experience cards switched off (EXPERIENCE_CARDS_ENABLED = false in experience.js).
+/* Experience cards switched off (EXPERIENCE_CARDS_ENABLED = false in js/experience.js).
    The class is set in the HTML so the first paint is correct before the script runs. */
 .exp-static .exp-card,
 .exp-static .exp-plus,
