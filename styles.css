@@ -486,7 +486,7 @@ main section[id] {
 }
 
 .exp-date {
-    flex: 0 0 150px;
+    flex: 0 0 auto;
     padding-top: 4px;
     color: var(--muted);
     font-size: 14px;
@@ -597,7 +597,6 @@ main section[id] {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    margin-left: 182px;
     padding-top: 16px;
 }
 
@@ -1164,8 +1163,26 @@ main section[id] {
         padding: 20px 12px 24px;
     }
 
-    .exp-detail {
-        margin-left: 0;
+    /* Role and plus share the first line, with the date underneath */
+    .exp-head,
+    .exp-ghost {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px 16px;
+    }
+
+    .exp-date {
+        grid-area: 2 / 1;
+        padding-top: 0;
+        font-size: 13px;
+    }
+
+    .exp-info {
+        grid-area: 1 / 1;
+    }
+
+    .exp-plus {
+        grid-area: 1 / 2;
     }
 
 .pj-row {
