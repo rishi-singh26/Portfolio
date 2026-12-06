@@ -4,17 +4,12 @@
             http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 	<url>
 		<loc>https://rishisingh.in/</loc>
-		<lastmod>2024-09-11T16:31:47+00:00</lastmod>
+		<lastmod>2026-12-06T10:51:56+05:30</lastmod>
 		<priority>1.00</priority>
 	</url>
 	<url>
 		<loc>https://rishisingh.in/resume.html</loc>
 		<lastmod>2026-12-06T00:00:00+00:00</lastmod>
 		<priority>0.80</priority>
-	</url>
-	<url>
-		<loc>https://rishisingh.in/404.html</loc>
-		<lastmod>2026-02-19T00:00:00+00:00</lastmod>
-		<priority>0.50</priority>
 	</url>
 </urlset>
