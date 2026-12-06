@@ -1,0 +1,97 @@
+{
+  "$schema": "./resume.schema.json",
+  "meta": {
+    "label": "Java / backend",
+    "description": "Backend and enterprise focus: object-oriented design, REST APIs, microservices, SQL and cloud delivery. Contains no Java-specific claims; add Java experience only where it is real.",
+    "updatedAt": "2026-12-06"
+  },
+  "basics": {
+    "name": "Rishi Singh",
+    "role": "Backend-focused Software Engineer",
+    "location": "Bengaluru, Karnataka, India",
+    "contacts": [
+      { "text": "email@rishisingh.in", "url": "mailto:email@rishisingh.in" },
+      { "text": "rishisingh.in", "url": "https://rishisingh.in" },
+      { "text": "linkedin.com/in/rishi-singh-b2226415b", "url": "https://www.linkedin.com/in/rishi-singh-b2226415b" },
+      { "text": "github.com/rishi-singh26", "url": "https://github.com/rishi-singh26" },
+      { "text": "medium.com/@rishi_singh", "url": "https://medium.com/@rishi_singh" }
+    ]
+  },
+  "summary": "Software engineer with 5+ years of experience building enterprise applications and the RESTful services behind them. Strong in object-oriented design, Clean Architecture and SOLID principles, microservices, SQL and cloud delivery on Azure. Comfortable owning a feature from requirement analysis through design, testing and production deployment, and migrating legacy systems to service-based architectures.",
+  "experience": [
+    {
+      "title": "Senior Engineer",
+      "company": "Altimetrik",
+      "start": "2026-02",
+      "end": null,
+      "meta": "Product and Platform Engineering · Bengaluru, India",
+      "bullets": [
+        "Migrated legacy systems to .NET Core microservices.",
+        "Developed an NServiceBus-based data sync between legacy applications.",
+        "Delivered feature enhancements to legacy enterprise applications built on .NET MVC and .NET Core with SQL Server, extending functionality to meet evolving business requirements."
+      ]
+    },
+    {
+      "title": "Custom Software Engineering Analyst",
+      "company": "Accenture",
+      "start": "2021-08",
+      "end": "2026-02",
+      "meta": "Promoted from Associate (Aug 2021 – Jan 2023) to Analyst (Feb 2023 – Feb 2026) · Bengaluru, India",
+      "bullets": [
+        "Designed and implemented RESTful APIs in .NET Core and Node.js, including dependency injection, custom middleware and action filters for centralized logging and error handling.",
+        "Built and scaled enterprise HR platforms with .NET on the backend and Angular and React on the frontend, applying Clean Architecture and SOLID principles to reduce technical debt and improve modularity.",
+        "Handled authentication and authorization (OAuth 2.0, Microsoft Entra ID, JWT) across services and client applications with a focus on performance and scalability.",
+        "Deployed and managed solutions on Microsoft Azure (App Services, Azure SQL, Storage, Azure DevOps CI/CD pipelines).",
+        "Led technical design and feature development from requirement analysis to production deployment, contributing to architectural decisions and long-term technology planning.",
+        "Enforced code quality through code reviews, unit testing and linting, keeping codebases maintainable and testable.",
+        "Collaborated with business analysts and stakeholders during requirement analysis and solution design, providing technical input that improved product quality and delivery timelines."
+      ]
+    },
+    {
+      "title": "Frontend Developer Intern",
+      "company": "Krenai",
+      "start": "2020-06",
+      "end": "2020-08",
+      "meta": "Gurugram, India",
+      "bullets": [
+        "Developed and deployed Android and iOS applications using React Native.",
+        "Onboarded new interns on Git and coding standards and supported them during their first weeks."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "title": "Bachelor of Engineering, Computer Science",
+      "institution": "PES College of Engineering, Mandya",
+      "start": "2017-08",
+      "end": "2021-09",
+      "meta": [
+        "CGPA 7.79 · Coursework: Data Structures and Algorithms, Object-oriented Programming, DBMS, Software Engineering",
+        "Winner of Google Hunt 2019, Computer Science and Engineering Department"
+      ]
+    }
+  ],
+  "skills": [
+    { "label": "Backend & APIs", "items": "RESTful API design, .NET Core Web API, Node.js, Entity Framework, LINQ, dependency injection, middleware, microservices, NServiceBus" },
+    { "label": "Design", "items": "Object-oriented design, Clean Architecture, SOLID principles, reusable component design" },
+    { "label": "Languages", "items": "C#, TypeScript, JavaScript (ES6+), Dart, Swift, SQL" },
+    { "label": "Databases", "items": "SQL Server, Azure SQL, SQL, Stored Procedures, Triggers" },
+    { "label": "Security", "items": "OAuth 2.0, Microsoft Entra ID, JWT" },
+    { "label": "Testing", "items": "Unit testing, Karma, Jasmine, linting, code reviews" },
+    { "label": "Tools & cloud", "items": "Git, GitHub Actions, CI/CD, Azure DevOps, Azure App Services, Postman, Visual Studio, JetBrains Rider, SQL Server Management Studio, TablePlus, Claude Code" },
+    { "label": "Frontend", "items": "React, Angular, NgRx, RxJS, REST API integration, WebSockets" }
+  ],
+  "projects": [
+    { "name": "Map GIS", "description": "A geographic information system built with Flutter, .NET Core and SQL Server.", "status": "In progress" },
+    { "name": "Digipin Manager", "description": "An app for searching, saving and managing Digipins.", "url": "https://github.com/rishi-singh26/DigipinManager" },
+    { "name": "TempBox", "description": "Disposable email addresses to protect your privacy and keep your inbox clean.", "url": "https://tempbox.rishisingh.in" },
+    { "name": "Stegno", "description": "Hide text and images inside other images using LSB steganography.", "url": "https://rishi-singh26.github.io/stegno/" }
+  ],
+  "certifications": [
+    { "name": "Claude 101", "issuer": "Anthropic", "url": "https://verify.skilljar.com/c/87ortojjc93h", "date": "2026-09" },
+    { "name": "AI Fluency Framework & Foundations", "issuer": "Anthropic", "url": "https://verify.skilljar.com/c/fsr7jctvh8yi", "date": "2026-08" },
+    { "name": "Foundations of Generative AI in SDLC Training", "issuer": "Coursera", "url": "https://www.coursera.org/verify/Y6DLH983JY69", "date": "2026-05" },
+    { "name": "Server-side Development with NodeJS, Express and MongoDB", "issuer": "The Hong Kong University of Science and Technology", "url": "https://www.coursera.org/account/accomplishments/certificate/32Y3W8ZLRL9N", "date": "2020-05" },
+    { "name": "Google Cloud Platform Fundamentals: Core Infrastructure", "issuer": "Google Cloud, via Coursera", "url": "https://coursera.org/share/8ecf8fa6ac9621ab221938598265e81b", "date": "2020-01" }
+  ]
+}
