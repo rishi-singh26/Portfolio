@@ -1,0 +1,105 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Resume version",
+  "type": "object",
+  "required": ["basics", "summary", "experience", "education", "skills", "projects", "certifications"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "meta": {
+      "type": "object",
+      "description": "Not rendered on the page. For your own bookkeeping.",
+      "properties": {
+        "label": { "type": "string" },
+        "description": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date" }
+      }
+    },
+    "basics": {
+      "type": "object",
+      "required": ["name", "role", "location", "contacts"],
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "location": { "type": "string" },
+        "contacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["text", "url"],
+            "properties": {
+              "text": { "type": "string" },
+              "url": { "type": "string", "pattern": "^(https:|mailto:)" }
+            }
+          }
+        }
+      }
+    },
+    "summary": { "type": "string" },
+    "experience": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "company", "start", "end", "meta", "bullets"],
+        "properties": {
+          "title": { "type": "string" },
+          "company": { "type": "string" },
+          "start": { "type": "string", "pattern": "^\\d{4}-(0[1-9]|1[0-2])$" },
+          "end": { "type": ["string", "null"], "pattern": "^\\d{4}-(0[1-9]|1[0-2])$", "description": "null renders as Present" },
+          "meta": { "type": "string" },
+          "bullets": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "institution", "start", "end", "meta"],
+        "properties": {
+          "title": { "type": "string" },
+          "institution": { "type": "string" },
+          "start": { "type": "string", "pattern": "^\\d{4}-(0[1-9]|1[0-2])$" },
+          "end": { "type": ["string", "null"], "pattern": "^\\d{4}-(0[1-9]|1[0-2])$" },
+          "meta": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label", "items"],
+        "properties": {
+          "label": { "type": "string" },
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "description"],
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "url": { "type": "string", "pattern": "^(https:|mailto:)" },
+          "status": { "type": "string", "description": "Shown when there is no url, e.g. In progress" }
+        }
+      }
+    },
+    "certifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "issuer", "url", "date"],
+        "properties": {
+          "name": { "type": "string" },
+          "issuer": { "type": "string" },
+          "url": { "type": "string", "pattern": "^https:" },
+          "date": { "type": "string", "pattern": "^\\d{4}-(0[1-9]|1[0-2])$" }
+        }
+      }
+    }
+  }
+}
