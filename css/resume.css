@@ -664,12 +664,19 @@ button:focus-visible {
         break-after: avoid;
     }
 
+    /* Block, not flex: WebKit (Safari, all iOS browsers) cannot split a flex
+       container across pages, so it moved the whole list to the next page and
+       left its heading stranded. Spacing uses margins instead of gap. */
     .entries {
-        gap: 8px;
+        display: block;
     }
 
-    .entries.compact {
-        gap: 5px;
+    .entries > * + * {
+        margin-top: 8px;
+    }
+
+    .entries.compact > * + * {
+        margin-top: 5px;
     }
 
     .entry-title {
