@@ -1,6 +1,6 @@
 /* ---------- Theme tokens ---------- */
 :root {
-    --btn-radius: 10px;
+    --btn-radius: 999px;
     --bg: #fbfaf6;
     --ink: #16150f;
     --muted: #66655e;
