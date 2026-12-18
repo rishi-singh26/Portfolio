@@ -291,6 +291,12 @@ button:focus-visible {
     padding: 56px 0 20px;
 }
 
+.toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
 .toolbar-hint {
     color: var(--muted);
     font-size: 14px;
@@ -310,13 +316,13 @@ button:focus-visible {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-bottom: 24px;
     color: var(--muted);
     font-size: 14px;
 }
 
 .resume-loading::before {
     content: '';
+    flex: none;
     width: 14px;
     height: 14px;
     border: 2px solid var(--line);
@@ -529,6 +535,26 @@ button:focus-visible {
 
     .toolbar {
         padding: 32px 0 16px;
+    }
+
+    /* Full-width row under the hint: status takes the free space (and wraps
+       if it must), the button keeps its size on the right */
+    .toolbar-actions {
+        flex: 1 1 100%;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .toolbar-actions .resume-loading {
+        flex: 1 1 0;
+        min-width: 0;
+        font-size: 13px;
+        line-height: 1.35;
+    }
+
+    .toolbar-actions .btn {
+        flex: none;
+        margin-left: auto;
     }
 
     .paper {

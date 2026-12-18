@@ -13,6 +13,7 @@
        file, no version, a failed or invalid fetch) leaves the default in place. */
     var BASE = 'https://cdn.jsdelivr.net/gh/rishi-singh26/Portfolio@database/database/resumes/';
     var TIMEOUT_MS = 5000;
+    var MIN_LOADING_MS = 1500; // shorter than this reads as a flicker
     var VERSION_PATTERN = /^[a-z0-9-]+$/;
     var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     var DASH = '–';
@@ -234,15 +235,16 @@
     }
 
     function showLoading() {
-        var status = el('p', 'resume-loading', 'Checking for a selected resume version…');
+        var status = el('p', 'resume-loading', 'Checking for resume version…');
         status.setAttribute('role', 'status');
         paper.setAttribute('aria-busy', 'true');
-        paper.insertBefore(status, paper.firstChild);
+        printButton.parentNode.insertBefore(status, printButton);
         return status;
     }
 
     function init() {
         var status = showLoading();
+        var shownAt = Date.now();
 
         function finish() {
             paper.removeAttribute('aria-busy');
@@ -257,11 +259,16 @@
                     return buildPages(JSON.parse(json));
                 });
             })
+            .catch(function () { return null; /* keep the default resume */ })
             .then(function (pages) {
-                if (pages) { paper.replaceChildren(pages); }
-            })
-            .catch(function () { /* keep the default resume */ })
-            .then(finish);
+                // Keep the indicator up for the minimum time, and swap the content
+                // at the same moment it goes away so nothing changes under it earlier
+                var wait = Math.max(0, MIN_LOADING_MS - (Date.now() - shownAt));
+                setTimeout(function () {
+                    if (pages) { paper.replaceChildren(pages); }
+                    finish();
+                }, wait);
+            });
     }
 
     if (paper && window.fetch && window.AbortController && paper.replaceChildren) { init(); }
