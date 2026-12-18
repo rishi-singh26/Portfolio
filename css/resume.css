@@ -622,13 +622,18 @@ button:focus-visible {
     }
 
     /* iOS Safari ignores @page { margin: 0 } and adds its own ~14mm side
-       margin (plus a URL/date/page footer that CSS cannot remove). Take that
-       margin out of the page padding so the layout matches desktop Safari.
+       margin on every side (plus a URL/date/page footer that CSS cannot
+       remove). Take that margin out of the page padding so the layout matches
+       desktop Safari, and trim the type a little because the margin leaves
+       less usable height than on desktop.
        -webkit-touch-callout is only supported on iOS/iPadOS. */
     @supports (-webkit-touch-callout: none) {
+        :root {
+            --print-scale: 0.96;
+        }
+
         .page {
-            padding-left: 2mm;
-            padding-right: 2mm;
+            padding: 0 2mm;
         }
     }
 
